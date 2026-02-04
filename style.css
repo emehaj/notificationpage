@@ -1,0 +1,161 @@
+:root {
+    /* Primary */
+    --red500: 1 90% 64%;
+    --blue950: 219 85% 26%;
+
+    /* Neutral */
+    --white: 0 0% 100%;
+    --navy50: 210 60% 98%;
+    --blue100: 211 68% 94%;
+    --navy100: 205 33% 90%;
+    --gray500: 219 14% 63%;
+    --gray600: 219 12% 42%;
+    --navy950: 224 21% 14%;
+
+    /* Primary */
+    --red5002: hsl(1 90% 64%);
+    --blue9502: hsl(219 85% 26%);
+
+    /* Neutral */
+    --white2: hsl(0 0% 100%);
+    --navy502: hsl(210 60% 98%);
+    --blue1002: hsl(211 68% 94%);
+    --navy1002: hsl(205 33% 90%);
+    --gray5002: hsl(219 14% 63%);
+    --gray6002: hsl(219 12% 42%);
+    --navy9502: hsl(224 21% 14%);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 100px 20px;
+    background-color: hsl(var(--navy50));
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+p {
+    font-size: clamp(14px, 0.43vw + 12.6px, 16px);
+    color: hsl(var(--gray500));
+}
+
+.w800 {
+    font-weight: 800;
+}
+
+.navy950 {
+    color: hsl(var(--navy950));
+}
+
+.blue950 {
+    color: hsl(var(--blue950));
+}
+
+.gray600 {
+    color: hsl(var(--gray600));
+}
+
+.hover:hover {
+    cursor: pointer;
+    color: hsl(var(--blue950));
+}
+
+main {
+    width: 100%;
+    max-width: 700px;
+    display: grid;
+    gap: 50px;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: hsl(var(--white));
+
+    & > .noti {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        & > h1 {
+            font-size: clamp(20px, 2.6vw + 11.7px, 32px);
+
+            & > span {
+                font-weight: 800;
+                padding: 0 10px;
+                border-radius: 5px;
+                color: hsl(var(--white));
+                background-color: hsl(var(--blue950));
+            }
+        }
+    }
+
+    & > .notifications {
+        display: grid;
+        gap: 10px;
+
+        & > .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 10px;
+
+            & > img {
+                align-self: flex-start;
+            }
+
+            & > .info {
+                display: grid;
+                gap: 5px;
+            }
+
+            & .message {
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid hsl(var(--navy100));
+            }
+
+            & .message:hover {
+                cursor: pointer;
+                background-color: hsl(var(--blue100));
+            }
+
+            & > .chess {
+                margin-left: auto;
+            }
+        }
+
+        & > .unread {
+            background-color: hsl(var(--blue100));
+
+            & .m {
+                & .dot {
+                    display: inline-block;
+                    position: relative;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    margin-left: 5px;
+                    align-self: center;
+                    background-color: hsl(var(--red500));
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 500px) {
+    body {
+        padding: 100px 10px;
+    }
+
+    main {
+        padding: 30px 10px;
+    }
+}
